@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de Curriculum</title>
+
+<!-- Librería para PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f4f4;
+}
+
+.container{
+    display:flex;
+    gap:20px;
+    padding:20px;
+}
+
+/* FORMULARIO */
+.formulario{
+    width:35%;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    overflow-y:auto;
+    height:95vh;
+}
+
+.formulario input, .formulario textarea{
+    width:100%;
+    margin-bottom:10px;
+    padding:8px;
+}
+
+.formulario button{
+    background:#8B0000;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+    width:100%;
+    font-weight:bold;
+}
+
+/* CV */
+.cv{
+    width:65%;
+    background:white;
+    display:flex;
+    min-height:95vh;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Columna izquierda */
+.sidebar{
+    width:35%;
+    background:#e8e3d8;
+    padding:20px;
+    text-align:center;
+}
+
+.sidebar img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.sidebar h2{
+    margin:10px 0 5px;
+}
+
+/* Columna derecha */
+.content{
+    width:65%;
+    padding:20px;
+}
+
+.content h3{
+    border-bottom:2px solid #8B0000;
+    padding-bottom:5px;
+    margin-top:20px;
+}
+
+.footer{
+    text-align:center;
+    padding:10px;
+    font-size:12px;
+    color:gray;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- FORMULARIO -->
+<div class="formulario">
+<h2>Formulario Curriculum</h2>
+
+<input type="text" id="nombre" placeholder="Nombre completo">
+<input type="text" id="profesion" placeholder="Profesión">
+<input type="email" id="email" placeholder="Correo">
+<input type="text" id="telefono" placeholder="Teléfono">
+<input type="text" id="ciudad" placeholder="Ciudad">
+
+<textarea id="perfil" placeholder="Perfil profesional"></textarea>
+<textarea id="experiencia" placeholder="Experiencia laboral"></textarea>
+<textarea id="educacion" placeholder="Educación"></textarea>
+<textarea id="habilidades" placeholder="Habilidades"></textarea>
+
+<label>Foto de Perfil:</label>
+<input type="file" id="foto" accept="image/*">
+
+<button onclick="generarCV()">Actualizar CV</button>
+<button onclick="descargarPDF()">Descargar PDF</button>
+</div>
+
+<!-- CV VISTA PREVIA -->
+<div class="cv" id="cv">
+
+<div class="sidebar">
+<img id="previewFoto" src="https://via.placeholder.com/120">
+<h2 id="previewNombre">Tu Nombre</h2>
+<p id="previewProfesion">Profesión</p>
+
+<hr>
+
+<p><strong>Contacto</strong></p>
+<p id="previewEmail"></p>
+<p id="previewTelefono"></p>
+<p id="previewCiudad"></p>
+
+<hr>
+
+<p><strong>Habilidades</strong></p>
+<p id="previewHabilidades"></p>
+
+</div>
+
+<div class="content">
+<h3>Perfil</h3>
+<p id="previewPerfil"></p>
+
+<h3>Experiencia</h3>
+<p id="previewExperiencia"></p>
+
+<h3>Educación</h3>
+<p id="previewEducacion"></p>
+</div>
+
+</div>
+</div>
+
+<div class="footer">
+Hecho por Sophia Rodenas
+</div>
+
+<script>
+function generarCV(){
+    document.getElementById("previewNombre").innerText = document.getElementById("nombre").value;
+    document.getElementById("previewProfesion").innerText = document.getElementById("profesion").value;
+    document.getElementById("previewEmail").innerText = document.getElementById("email").value;
+    document.getElementById("previewTelefono").innerText = document.getElementById("telefono").value;
+    document.getElementById("previewCiudad").innerText = document.getElementById("ciudad").value;
+    document.getElementById("previewPerfil").innerText = document.getElementById("perfil").value;
+    document.getElementById("previewExperiencia").innerText = document.getElementById("experiencia").value;
+    document.getElementById("previewEducacion").innerText = document.getElementById("educacion").value;
+    document.getElementById("previewHabilidades").innerText = document.getElementById("habilidades").value;
+
+    // Foto
+    let file = document.getElementById("foto").files[0];
+    if(file){
+        let reader = new FileReader();
+        reader.onload = function(e){
+            document.getElementById("previewFoto").src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+    }
+}
+
+function descargarPDF(){
+    const element = document.getElementById("cv");
+    html2pdf().from(element).save("Curriculum.pdf");
+}
+</script>
+
+</body>
+</html>
